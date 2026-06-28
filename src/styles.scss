@@ -1,0 +1,243 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* ============================================================
+   GLOBAL DARK MODE — applied when .dark-mode is on <body>
+   ============================================================ */
+
+/* -- Color tokens -- */
+body.dark-mode {
+  --dm-bg-base:        #121218;
+  --dm-bg-surface:     #1a1a24;
+  --dm-bg-elevated:    #22222e;
+  --dm-border:         #2d2d3a;
+  --dm-text-primary:   #e8eaf6;
+  --dm-text-secondary: #b0bec5;
+  --dm-accent:         #64b5f6;
+
+  background-color: var(--dm-bg-base);
+  color: var(--dm-text-primary);
+}
+
+/* ---- Sidenav container & sidenav panel ---- */
+body.dark-mode .mat-sidenav-container,
+body.dark-mode mat-sidenav-container {
+  background-color: var(--dm-bg-base) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .mat-sidenav,
+body.dark-mode mat-sidenav {
+  background-color: var(--dm-bg-surface) !important;
+  border-right-color: var(--dm-border) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+body.dark-mode .mat-sidenav-content,
+body.dark-mode mat-sidenav-content {
+  background-color: var(--dm-bg-base) !important;
+  color: var(--dm-text-primary) !important;
+}
+
+/* ---- Navigation list items ---- */
+body.dark-mode .mat-mdc-list-item,
+body.dark-mode a.mat-mdc-list-item {
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-list-item mat-icon,
+body.dark-mode a.mat-mdc-list-item mat-icon {
+  color: var(--dm-text-secondary) !important;
+}
+body.dark-mode a.mat-mdc-list-item.active {
+  background-color: var(--dm-bg-elevated) !important;
+  color: var(--dm-accent) !important;
+  border-left-color: var(--dm-accent) !important;
+}
+body.dark-mode a.mat-mdc-list-item.active mat-icon {
+  color: var(--dm-accent) !important;
+}
+body.dark-mode .mdc-list-item__primary-text {
+  color: inherit !important;
+}
+
+/* ---- Cards ---- */
+body.dark-mode .mat-mdc-card,
+body.dark-mode mat-card {
+  background-color: var(--dm-bg-surface) !important;
+  color: var(--dm-text-primary) !important;
+  border-color: var(--dm-border) !important;
+}
+body.dark-mode .mat-mdc-card-title,
+body.dark-mode .mat-mdc-card-subtitle {
+  color: var(--dm-text-primary) !important;
+}
+
+/* ---- Tables ---- */
+body.dark-mode .mat-mdc-table,
+body.dark-mode table[mat-table] {
+  background-color: var(--dm-bg-surface) !important;
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-header-row,
+body.dark-mode tr.mat-mdc-header-row {
+  background-color: var(--dm-bg-elevated) !important;
+}
+body.dark-mode .mat-mdc-header-cell,
+body.dark-mode th.mat-mdc-header-cell {
+  color: var(--dm-text-secondary) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+body.dark-mode .mat-mdc-row,
+body.dark-mode tr.mat-mdc-row {
+  background-color: var(--dm-bg-surface) !important;
+}
+body.dark-mode .mat-mdc-row:hover,
+body.dark-mode tr.mat-mdc-row:hover {
+  background-color: var(--dm-bg-elevated) !important;
+}
+body.dark-mode .mat-mdc-cell,
+body.dark-mode td.mat-mdc-cell {
+  color: var(--dm-text-primary) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+/* ---- Paginator ---- */
+body.dark-mode .mat-mdc-paginator,
+body.dark-mode mat-paginator {
+  background-color: var(--dm-bg-surface) !important;
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-paginator .mat-mdc-select-value,
+body.dark-mode .mat-mdc-paginator .mat-mdc-paginator-range-label {
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-paginator .mat-mdc-icon-button {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ---- Form fields & inputs ---- */
+body.dark-mode .mat-mdc-form-field {
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-form-field .mdc-text-field {
+  background-color: var(--dm-bg-elevated) !important;
+}
+body.dark-mode .mdc-text-field--outlined .mdc-notched-outline__leading,
+body.dark-mode .mdc-text-field--outlined .mdc-notched-outline__notch,
+body.dark-mode .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: var(--dm-border) !important;
+}
+body.dark-mode .mat-mdc-form-field-label,
+body.dark-mode .mdc-floating-label {
+  color: var(--dm-text-secondary) !important;
+}
+body.dark-mode .mat-mdc-input-element,
+body.dark-mode input.mat-mdc-input-element {
+  color: var(--dm-text-primary) !important;
+  caret-color: var(--dm-accent) !important;
+}
+body.dark-mode .mat-mdc-select-value,
+body.dark-mode .mat-mdc-select-placeholder {
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-select-arrow {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ---- Select panel (dropdown options) ---- */
+body.dark-mode .mat-mdc-select-panel,
+body.dark-mode .mdc-menu-surface {
+  background-color: var(--dm-bg-elevated) !important;
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-option {
+  color: var(--dm-text-primary) !important;
+  background-color: var(--dm-bg-elevated) !important;
+}
+body.dark-mode .mat-mdc-option:hover,
+body.dark-mode .mat-mdc-option.mat-mdc-option-active {
+  background-color: var(--dm-bg-surface) !important;
+}
+body.dark-mode .mat-mdc-option.mdc-list-item--selected .mdc-list-item__primary-text {
+  color: var(--dm-accent) !important;
+}
+
+/* ---- Menu (user menu) ---- */
+body.dark-mode .mat-mdc-menu-panel,
+body.dark-mode .mat-menu-panel {
+  background-color: var(--dm-bg-elevated) !important;
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-menu-item,
+body.dark-mode button.mat-mdc-menu-item {
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-menu-item:hover {
+  background-color: var(--dm-bg-surface) !important;
+}
+body.dark-mode .mat-mdc-menu-item mat-icon {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ---- Dialogs ---- */
+body.dark-mode .mat-mdc-dialog-container,
+body.dark-mode .mdc-dialog__surface {
+  background-color: var(--dm-bg-surface) !important;
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-dialog-title {
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-dialog-content {
+  color: var(--dm-text-primary) !important;
+}
+body.dark-mode .mat-mdc-dialog-actions {
+  border-top-color: var(--dm-border) !important;
+}
+
+/* ---- Snackbar ---- */
+body.dark-mode .mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: #2d2d3a;
+  --mdc-snackbar-supporting-text-color: #e8eaf6;
+}
+
+/* ---- Buttons ---- */
+body.dark-mode .mat-mdc-icon-button {
+  color: var(--dm-text-secondary) !important;
+}
+body.dark-mode .mat-mdc-icon-button:hover {
+  color: var(--dm-text-primary) !important;
+}
+
+/* ---- Sort header arrow ---- */
+body.dark-mode .mat-sort-header-arrow {
+  color: var(--dm-text-secondary) !important;
+}
+
+/* ---- Dividers / hr ---- */
+body.dark-mode hr {
+  border-top-color: var(--dm-border) !important;
+}
+
+/* ---- Stat value text ---- */
+body.dark-mode .stat-value {
+  color: var(--dm-text-primary) !important;
+}
+
+/* ---- Scrollbar ---- */
+body.dark-mode ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+body.dark-mode ::-webkit-scrollbar-track {
+  background: var(--dm-bg-base);
+}
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: var(--dm-border);
+  border-radius: 4px;
+}
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: #3d3d50;
+}
