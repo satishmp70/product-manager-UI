@@ -7,7 +7,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
-import { Subscription, interval, startWith, switchMap, takeWhile } from 'rxjs';
+import { Subscription, interval, switchMap, takeWhile } from 'rxjs';
+
+interface BulkUploadError {
+  row: number;
+  name?: string;
+  error: string;
+}
 
 @Component({
   selector: 'app-bulk-upload',
@@ -77,17 +83,17 @@ import { Subscription, interval, startWith, switchMap, takeWhile } from 'rxjs';
                     <table mat-table [dataSource]="errors()">
                       <ng-container matColumnDef="row">
                         <th mat-header-cell *matHeaderCellDef>Row</th>
-                        <td mat-cell *tdCellDef="let element">{{ element.row }}</td>
+                        <td mat-cell *matCellDef="let element">{{ element.row }}</td>
                       </ng-container>
 
                       <ng-container matColumnDef="name">
                         <th mat-header-cell *matHeaderCellDef>Product</th>
-                        <td mat-cell *tdCellDef="let element">{{ element.name || 'N/A' }}</td>
+                        <td mat-cell *matCellDef="let element">{{ element.name || 'N/A' }}</td>
                       </ng-container>
 
                       <ng-container matColumnDef="error">
                         <th mat-header-cell *matHeaderCellDef>Error Message</th>
-                        <td mat-cell *tdCellDef="let element" class="error-text">{{ element.error }}</td>
+                        <td mat-cell *matCellDef="let element" class="error-text">{{ element.error }}</td>
                       </ng-container>
 
                       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
@@ -272,13 +278,14 @@ export class BulkUploadComponent implements OnDestroy {
   totalProcessed = signal<number>(0);
   totalSuccess = signal<number>(0);
   totalFailed = signal<number>(0);
-  errors = signal<any[]>([]);
+  errors = signal<BulkUploadError[]>([]);
 
   displayedColumns: string[] = ['row', 'name', 'error'];
   private pollingSub?: Subscription;
 
-  onFileSelected(event: any): void {
-    const file = event.target.files[0];
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
     if (file) {
       this.selectedFile.set(file);
     }

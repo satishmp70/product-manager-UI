@@ -5,6 +5,7 @@ import { ProductService } from '../../../core/services/product.service';
 import { CategoryService } from '../../../core/services/category.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { Product, Category } from '../../../core/models';
+import { environment } from '../../../../environments/environment';
 import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { MatSortModule, Sort } from '@angular/material/sort';
@@ -99,7 +100,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
               <th mat-header-cell *matHeaderCellDef>Image</th>
               <td mat-cell *matCellDef="let element">
                 @if (element.image) {
-                  <img [src]="'http://localhost:3000' + element.image" class="product-thumb" alt="Product Image" />
+                  <img [src]="getImageUrl(element.image)" class="product-thumb" alt="Product Image" />
                 } @else {
                   <div class="no-image-thumb">
                     <mat-icon>image</mat-icon>
@@ -313,6 +314,7 @@ export class ProductListComponent implements OnInit {
 
   sortBy = 'createdAt';
   sortOrder: 'asc' | 'desc' = 'desc';
+  private readonly apiBaseUrl = environment.apiUrl.replace(/\/api\/v\d+$/, '');
 
   displayedColumns: string[] = [
     'image',
@@ -449,5 +451,9 @@ export class ProductListComponent implements OnInit {
     if (!id) return '';
     const parts = id.split('-');
     return `${prefix}-${parts[0].toUpperCase()}`;
+  }
+
+  getImageUrl(imagePath: string): string {
+    return `${this.apiBaseUrl}${imagePath}`;
   }
 }

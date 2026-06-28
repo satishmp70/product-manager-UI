@@ -70,8 +70,8 @@ export interface ProductDialogData {
           <input #fileInput type="file" style="display: none" (change)="onFileSelected($event)" accept="image/*" />
           @if (selectedFile) {
             <span class="file-name">{{ selectedFile.name }}</span>
-          } @else if (data?.product?.image) {
-            <span class="file-name">Existing Image: {{ data?.product?.image }}</span>
+          } @else if (existingImage) {
+            <span class="file-name">Existing Image: {{ existingImage }}</span>
           }
         </div>
       </form>
@@ -123,6 +123,10 @@ export class ProductDialogComponent implements OnInit {
       price: [this.data?.product?.price || '', [Validators.required, Validators.min(0)]],
       categoryId: [this.data?.product?.categoryId || '', [Validators.required]],
     });
+  }
+
+  get existingImage(): string | null {
+    return this.data.product?.image || null;
   }
 
   ngOnInit(): void {
